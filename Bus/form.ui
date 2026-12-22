@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui version="4.0">
+	<class>Form</class>
+	<widget class="QWidget" name="Form">
+		<property name="geometry">
+			<rect>
+				<x>0</x>
+				<y>0</y>
+				<width>1240</width>
+				<height>705</height>
+			</rect>
+		</property>
+		<property name="windowTitle">
+			<string>沈阳公交路线规划系统</string>
+		</property>
+		<property name="styleSheet">
+			<string>QWidget {font:14px "Microsoft YaHei UI";color:#193252} QWidget#Form{background:#f1f5fa} QStackedWidget{background:white} QFrame#mapHost{background:#dfebf6} QPushButton,QComboBox,QLineEdit,QListWidget,QScrollArea,QTextBrowser,QPlainTextEdit{background:white;border:1px solid #cfddf1;border-radius:7px;padding:6px} QPushButton{min-height:23px;font-weight:bold} QPushButton:hover,QListWidget::item:selected{background:#deebff;color:#1657bf} QPushButton#planButton{background:#2069ed;color:white} QLabel#logo{color:#2167ec;font-size:22px;font-weight:bold} QLabel[objectName$="Title"]{font-size:20px;font-weight:bold} QListWidget::item{padding:5px}</string>
+		</property>
+		<layout class="QHBoxLayout" name="rootLayout">
+			<item>
+				<widget class="QFrame" name="sidebar">
+					<property name="minimumSize">
+						<size>
+							<width>128</width>
+							<height>0</height>
+						</size>
+					</property>
+					<property name="maximumSize">
+						<size>
+							<width>128</width>
+							<height>16777215</height>
+						</size>
+					</property>
+					<layout class="QVBoxLayout" name="navLayout">
+						<item>
+							<widget class="QLabel" name="logo">
+								<property name="text">
+									<string>沈阳公交</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<widget class="QPushButton" name="nav0">
+								<property name="text">
+									<string>路线规划</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<widget class="QPushButton" name="nav1">
+								<property name="text">
+									<string>地图浏览</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<widget class="QPushButton" name="nav2">
+								<property name="text">
+									<string>常用地点</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<widget class="QPushButton" name="nav3">
+								<property name="text">
+									<string>历史记录</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<widget class="QPushButton" name="nav4">
+								<property name="text">
+									<string>系统设置</string>
+								</property>
+							</widget>
+						</item>
+						<item>
+							<spacer name="navSpacer">
+								<property name="orientation">
+									<enum>Qt::Vertical</enum>
+								</property>
+								<property name="sizeHint">
+									<size>
+										<width>20</width>
+										<height>80</height>
+									</size>
+								</property>
+							</spacer>
+						</item>
+						<item>
+							<widget class="QLabel" name="offline">
+								<property name="text">
+									<string>离线模拟</string>
+								</property>
+							</widget>
+						</item>
+					</layout>
+				</widget>
+			</item>
+			<item>
+				<widget class="QStackedWidget" name="pages">
+					<property name="minimumSize">
+						<size>
+							<width>382</width>
+							<height>0</height>
+						</size>
+					</property>
+					<property name="maximumSize">
+						<size>
+							<width>382</width>
+							<height>16777215</height>
+						</size>
+					</property>
+					<property name="currentIndex">
+						<number>0</number>
+					</property>
+					<widget class="QWidget" name="searchPage">
+						<layout class="QVBoxLayout" name="searchPageLayout">
+							<item>
+								<widget class="QLabel" name="searchPageTitle">
+									<property name="text">
+										<string>路线搜索与规划</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<layout class="QHBoxLayout" name="startRow">
+									<item>
+										<widget class="QLabel" name="startLabel">
+											<property name="text">
+												<string>起点</string>
+											</property>
+										</widget>
+									</item>
+									<item>
+										<widget class="QComboBox" name="startBox">
+											<property name="currentIndex">
+												<number>0</number>
+											</property>
+											<item>
+												<property name="text">
+													<string>沈阳站</string>
+												</property>
+											</item>
+											<item>
+												<property name="text">
+													<string>东北大学</string>
+												</property>
+											</item>
+											<item>
+												<property name="text">
+													<string>沈阳故宫</string>
+												</property>
+											</item>
+											<item>
+												<property name="text">
+													<string>中街步行街</string>
+												</property>
+											</item>
+										</widget>
+									</item>
+								</layout>
+							</item>
+							<item>
+								<layout class="QHBoxLayout" name="endRow">
+									<item>
+										<widget class="QLabel" name="endLabel">
+											<property name="text">
+												<string>终点</string>
+											</property>
+										</widget>
+									</item>
+									<item>
+										<widget class="QComboBox" name="endBox">
+											<property name="currentIndex">
+												<number>1</number>
+											</property>
+											<item>
+												<property name="text">
+													<string>沈阳站</string>
+												</property>
+											</item>
+											<item>
+												<property name="text">
+													<string>东北大学</string>
+												</property>
+											</item>
+											<item>
+												<property name="text">
+													<string>沈阳故宫</string>
+												</property>
+											</item>
+											<item>
+												<property name="text">
+													<string>中街步行街</string>
+												</property>
+											</item>
+										</widget>
+									</item>
+								</layout>
+							</item>
+							<item>
+								<layout class="QHBoxLayout" name="viaHeader">
+									<item>
+										<widget class="QLabel" name="viaLabel">
+											<property name="text">
+												<string>途经点   /   最多 13 处</string>
+											</property>
+										</widget>
+									</item>
+									<item>
+										<widget class="QPushButton" name="addVia">
+											<property name="text">
+												<string>＋ 添加</string>
+											</property>
+										</widget>
+									</item>
+								</layout>
+							</item>
+							<item>
+								<widget class="QScrollArea" name="viaArea">
+									<property name="widgetResizable">
+										<bool>true</bool>
+									</property>
+									<widget class="QWidget" name="viaContent">
+										<layout class="QVBoxLayout" name="viaLayout"/>
+									</widget>
+								</widget>
+							</item>
+							<item>
+								<widget class="QCheckBox" name="optimize">
+									<property name="text">
+										<string>自动优化途经点顺序</string>
+									</property>
+									<property name="checked">
+										<bool>true</bool>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QComboBox" name="modeBox">
+									<item>
+										<property name="text">
+											<string>时间最短</string>
+										</property>
+									</item>
+									<item>
+										<property name="text">
+											<string>费用最低</string>
+										</property>
+									</item>
+									<item>
+										<property name="text">
+											<string>换乘最少</string>
+										</property>
+									</item>
+								</widget>
+							</item>
+							<item>
+								<layout class="QHBoxLayout" name="limits"><item><widget class="QSpinBox" name="budget"><property name="prefix"><string>车费 </string></property><property name="suffix"><string> 元</string></property><property name="maximum"><number>100000</number></property><property name="specialValueText"><string>车费 不限</string></property></widget></item><item><widget class="QSpinBox" name="minutes"><property name="prefix"><string>总时长 </string></property><property name="suffix"><string> 分钟</string></property><property name="maximum"><number>1440</number></property><property name="specialValueText"><string>总时长 不限</string></property></widget></item></layout></item><item><widget class="QLineEdit" name="query">
+									<property name="placeholderText">
+										<string>搜索地点，双击加入途经点</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QListWidget" name="hits">
+									<item>
+										<property name="text">
+											<string>沈阳站</string>
+										</property>
+									</item>
+									<item>
+										<property name="text">
+											<string>东北大学</string>
+										</property>
+									</item>
+									<item>
+										<property name="text">
+											<string>沈阳故宫</string>
+										</property>
+									</item>
+									<item>
+										<property name="text">
+											<string>中街步行街</string>
+										</property>
+									</item>
+								</widget>
+							</item>
+							<item>
+								<layout class="QHBoxLayout" name="actions">
+									<item>
+										<widget class="QPushButton" name="setStart">
+											<property name="text">
+												<string>设为起点</string>
+											</property>
+										</widget>
+									</item>
+									<item>
+										<widget class="QPushButton" name="setVia">
+											<property name="text">
+												<string>加入途经</string>
+											</property>
+										</widget>
+									</item>
+									<item>
+										<widget class="QPushButton" name="setEnd">
+											<property name="text">
+												<string>设为终点</string>
+											</property>
+										</widget>
+									</item>
+								</layout>
+							</item>
+							<item>
+								<widget class="QPushButton" name="planButton">
+									<property name="text">
+										<string>开始规划</string>
+									</property>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="mapPage">
+						<layout class="QVBoxLayout" name="mapPageLayout">
+							<item>
+								<widget class="QLabel" name="mapPageTitle">
+									<property name="text">
+										<string>地图浏览</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QListWidget" name="lines"/>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="favPage">
+						<layout class="QVBoxLayout" name="favPageLayout">
+							<item>
+								<widget class="QLabel" name="favPageTitle">
+									<property name="text">
+										<string>常用地点</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QListWidget" name="favorites"/></item><item><widget class="QPushButton" name="star"><property name="text"><string>收藏当前终点</string></property></widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="historyPage">
+						<layout class="QVBoxLayout" name="historyPageLayout">
+							<item>
+								<widget class="QLabel" name="historyPageTitle">
+									<property name="text">
+										<string>历史记录</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QListWidget" name="history"/>
+							</item>
+							<item>
+								<widget class="QPushButton" name="deleteOne">
+									<property name="text">
+										<string>删除选中记录</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QPushButton" name="clearAll">
+									<property name="text">
+										<string>清空历史记录</string>
+									</property>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="settingsPage">
+						<layout class="QVBoxLayout" name="settingsPageLayout">
+							<item>
+								<widget class="QLabel" name="settingsPageTitle">
+									<property name="text">
+										<string>系统设置</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QLabel" name="fileInfo"><property name="wordWrap"><bool>true</bool></property></widget></item><item><widget class="QPushButton" name="manage"><property name="text"><string>打开数据管理</string></property></widget></item><item><widget class="QPushButton" name="openDir"><property name="text"><string>打开数据目录</string></property></widget></item><item><widget class="QPushButton" name="randomData"><property name="text"><string>随机生成三份文件并载入</string></property></widget></item><item><widget class="QPushButton" name="importData"><property name="text"><string>导入数据目录</string></property></widget></item><item><widget class="QPushButton" name="restore"><property name="text"><string>返回默认数据</string></property></widget></item><item><widget class="QPushButton" name="reload"><property name="text"><string>重新读取文件</string></property></widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="resultPage">
+						<layout class="QVBoxLayout" name="resultPageLayout">
+							<item>
+								<widget class="QLabel" name="resultPageTitle">
+									<property name="text">
+										<string>路线规划结果</string>
+									</property>
+								</widget>
+							</item>
+							<item>
+								<widget class="QTextBrowser" name="detail"/>
+							</item>
+							<item>
+								<widget class="QPushButton" name="back">
+									<property name="text">
+										<string>返回搜索页</string>
+									</property>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+				</widget>
+			</item>
+			<item>
+				<widget class="QFrame" name="mapHost">
+					<layout class="QVBoxLayout" name="mapLayout"/>
+				</widget>
+			</item>
+		</layout>
+	</widget>
+	<resources/>
+	<connections/>
+</ui>

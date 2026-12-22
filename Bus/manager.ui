@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui version="4.0">
+	<class>Manager</class>
+	<widget class="QDialog" name="Manager">
+		<property name="windowTitle">
+			<string>沈阳公交 · 数据管理</string>
+		</property>
+		<property name="geometry">
+			<rect>
+				<x>0</x>
+				<y>0</y>
+				<width>1040</width>
+				<height>660</height>
+			</rect>
+		</property>
+		<property name="styleSheet">
+			<string>QDialog{background:#f0f5fc} QTableWidget{background:white;alternate-background-color:#f6f9ff;selection-background-color:#cbe2ff;selection-color:#163463;gridline-color:#e5ebf5} QHeaderView::section{padding:8px;background:#e6effd;color:#244574;border:none} QPushButton,QLineEdit{padding:8px;border:1px solid #ccd9ee;border-radius:6px;background:white} QPushButton#save{background:#2065dd;color:white} QPushButton:hover{border-color:#2065dd} QLabel#title{font-size:21px;font-weight:bold;color:#173c72}</string>
+		</property>
+		<layout class="QVBoxLayout" name="root">
+			<item>
+				<widget class="QLabel" name="title">
+					<property name="text">
+						<string>公交数据管理</string>
+					</property>
+				</widget>
+			</item>
+			<item>
+				<layout class="QHBoxLayout" name="tools">
+					<item>
+						<widget class="QLineEdit" name="filter">
+							<property name="placeholderText">
+								<string>输入名称、线路号或站名筛选</string>
+							</property>
+						</widget>
+					</item>
+					<item>
+						<widget class="QPushButton" name="add">
+							<property name="text">
+								<string>＋ 新增</string>
+							</property>
+						</widget>
+					</item>
+					<item>
+						<widget class="QPushButton" name="edit">
+							<property name="text">
+								<string>编辑</string>
+							</property>
+						</widget>
+					</item>
+					<item>
+						<widget class="QPushButton" name="remove">
+							<property name="text">
+								<string>删除选中</string>
+							</property>
+						</widget>
+					</item>
+				</layout>
+			</item>
+			<item>
+				<widget class="QTabWidget" name="tabs">
+					<widget class="QWidget" name="tab0">
+						<attribute name="title">
+							<string>地点</string>
+						</attribute>
+						<layout class="QVBoxLayout" name="layout0">
+							<item>
+								<widget class="QTableWidget" name="table0">
+									<property name="alternatingRowColors">
+										<bool>true</bool>
+									</property>
+									<property name="selectionBehavior">
+										<enum>QAbstractItemView::SelectRows</enum>
+									</property>
+									<property name="selectionMode">
+										<enum>QAbstractItemView::SingleSelection</enum>
+									</property>
+									<column>
+										<property name="text">
+											<string>地点名称</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>X</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>Y</string>
+										</property>
+									</column>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="tab1">
+						<attribute name="title">
+							<string>公交站</string>
+						</attribute>
+						<layout class="QVBoxLayout" name="layout1">
+							<item>
+								<widget class="QTableWidget" name="table1">
+									<property name="alternatingRowColors">
+										<bool>true</bool>
+									</property>
+									<property name="selectionBehavior">
+										<enum>QAbstractItemView::SelectRows</enum>
+									</property>
+									<property name="selectionMode">
+										<enum>QAbstractItemView::SingleSelection</enum>
+									</property>
+									<column>
+										<property name="text">
+											<string>公交站名称</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>X</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>Y</string>
+										</property>
+									</column>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="tab2">
+						<attribute name="title">
+							<string>公交线路</string>
+						</attribute>
+						<layout class="QVBoxLayout" name="layout2">
+							<item>
+								<widget class="QTableWidget" name="table2">
+									<property name="alternatingRowColors">
+										<bool>true</bool>
+									</property>
+									<property name="selectionBehavior">
+										<enum>QAbstractItemView::SelectRows</enum>
+									</property>
+									<property name="selectionMode">
+										<enum>QAbstractItemView::SingleSelection</enum>
+									</property>
+									<column>
+										<property name="text">
+											<string>线路号</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>票价（元）</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>途经站名（空格分隔）</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>区间分钟</string>
+										</property>
+									</column>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+					<widget class="QWidget" name="tab3">
+						<attribute name="title">
+							<string>步行接入</string>
+						</attribute>
+						<layout class="QVBoxLayout" name="layout3">
+							<item>
+								<widget class="QTableWidget" name="table3">
+									<property name="alternatingRowColors">
+										<bool>true</bool>
+									</property>
+									<property name="selectionBehavior">
+										<enum>QAbstractItemView::SelectRows</enum>
+									</property>
+									<property name="selectionMode">
+										<enum>QAbstractItemView::SingleSelection</enum>
+									</property>
+									<column>
+										<property name="text">
+											<string>普通地点</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>公交站</string>
+										</property>
+									</column>
+									<column>
+										<property name="text">
+											<string>步行分钟</string>
+										</property>
+									</column>
+								</widget>
+							</item>
+						</layout>
+					</widget>
+				</widget>
+			</item>
+			<item>
+				<widget class="QLabel" name="hint">
+					<property name="wordWrap">
+						<bool>true</bool>
+					</property>
+				</widget>
+			</item>
+			<item>
+				<layout class="QHBoxLayout" name="actions">
+					<item>
+						<widget class="QLabel" name="count"/>
+					</item>
+					<item>
+						<widget class="QPushButton" name="cancel">
+							<property name="text">
+								<string>取消</string>
+							</property>
+						</widget>
+					</item>
+					<item>
+						<widget class="QPushButton" name="save">
+							<property name="text">
+								<string>保存并应用</string>
+							</property>
+						</widget>
+					</item>
+				</layout>
+			</item>
+		</layout>
+	</widget>
+	<resources/>
+	<connections/>
+</ui>
